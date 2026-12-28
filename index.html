@@ -2,244 +2,588 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Rakesh Kumar Mistri — Data Analyst Portfolio | SQL, Python, Power BI, Tableau"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rakesh Kumar Mistri — Data Analyst & MIS Executive Portfolio. Interactive SQL, Python, Power BI, and Tableau case studies, live query playground, and analytics dashboards." />
+  <meta property="og:title" content="Rakesh Kumar Mistri | Data Analyst & BI Portfolio" />
+  <meta property="og:description" content="Turning raw data into business decisions using SQL, Python, Power BI, Tableau & MIS Automation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rakeshkmportfolio.netlify.app/" />
+  <meta name="theme-color" content="#8b5cf6" />
   <title>Rakesh Kumar Mistri | Data Analyst Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050510'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='url(%23g)' font-family='Arial,sans-serif' font-weight='800' font-size='24'%3ERKM%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
 
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- 3D Animated Background -->
-  <canvas id="bg-canvas"></canvas>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
   <!-- Navbar -->
-  <nav class="navbar">
-    <div class="logo">RKM<span>.</span></div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
-      <div class="menu-toggle" id="menu-toggle">☰</div>
-    </div>
-  </nav>
+  <header>
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="#home" class="logo">RKM<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#playground" class="nav-link">SQL Lab</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">🌙</button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
 
-  <!-- HERO -->
-  <section id="home" class="hero">
-    <div class="hero-content reveal">
-      <p class="tagline">Hello, I'm</p>
-      <h1>Rakesh Kumar <span>Mistri</span></h1>
-      <h2 class="typing"></h2>
-      <p class="hero-desc">
-        Turning raw data into actionable insights using SQL, Python, Power BI & Tableau.
-      </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn primary">View Projects</a>
-        <a href="./assets/Rakesh_Kumar_Mistri_Resume.pdf"
-           download="Rakesh_Kumar_Mistri_Resume.pdf"
-           class="btn ghost">
-          Download Resume
-        </a>
-      </div>
-    </div>
-
-    <div class="hero-photo reveal">
-      <div class="photo-3d">
-        <img src="assets/rakesh.jpg" alt="Rakesh Kumar Mistri" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="section">
-    <h2 class="section-title reveal">About <span>Me</span></h2>
-    <div class="about-grid reveal">
-      <p>
-        I'm a <strong>Data Analyst with 1+ year of experience</strong> in data analysis, MIS reporting,
-        dashboard development, and reporting automation. I specialize in transforming business
-        data into actionable insights using <strong>SQL, Python, Power BI, Tableau, Advanced Excel,
-        and Power Query</strong>.
-      </p>
-      <p>
-        Currently working as an <strong>MIS Executive at Vedantu Innovations
-        Private Limited, Bengaluru</strong>, I build MIS reports, track KPIs, and design interactive
-        dashboards that support business decision-making. Previously, I worked as a Data Analyst at
-        <strong>Khan Global Studies Pvt Ltd</strong>. I'm pursuing <strong>B.Sc. Data Science</strong>
-        from IIT Madras (Online).
-      </p>
-      <div class="stats">
-        <div class="stat-card"><h3>1+</h3><p>Years Experience</p></div>
-        <div class="stat-card"><h3>10+</h3><p>Certifications</p></div>
-        <div class="stat-card"><h3>6+</h3><p>Projects</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" class="section">
-    <h2 class="section-title reveal">My <span>Skills</span></h2>
-    <div class="skills-grid">
-      <div class="skill-card reveal"><h3>📊 Data Analysis</h3>
-        <p>SQL, Python, Pandas, NumPy, Advanced Excel, Data Cleaning, Data Validation</p>
-      </div>
-      <div class="skill-card reveal"><h3>📈 Business Intelligence</h3>
-        <p>Power BI, Tableau, Looker Studio, Dashboard Development, KPI Reporting</p>
-      </div>
-      <div class="skill-card reveal"><h3>⚙️ Reporting & Automation</h3>
-        <p>MIS Reporting, Power Query, Google Apps Script, Excel VBA (Basic)</p>
-      </div>
-      <div class="skill-card reveal"><h3>🗄️ Databases</h3>
-        <p>MySQL, PostgreSQL, SQL Server, Oracle, SQLite</p>
-      </div>
-      <div class="skill-card reveal"><h3>🐍 Python Libraries</h3>
-        <p>Matplotlib, Seaborn, Scikit-learn, OpenPyXL, SciPy, Scrapy</p>
-      </div>
-      <div class="skill-card reveal"><h3>☁️ Cloud & Platforms</h3>
-        <p>Google BigQuery, Snowflake, AWS (Basics), Databricks</p>
-      </div>
-      <div class="skill-card reveal"><h3>🛠 CRM & Tools</h3>
-        <p>Salesforce, Zoho CRM, Zoho Analytics, Git, GitHub, Jupyter</p>
-      </div>
-      <div class="skill-card reveal"><h3>🤖 AI Tools</h3>
-        <p>ChatGPT, Claude, Gemini, DeepSeek, Grok, Meta AI</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience" class="section">
-    <h2 class="section-title reveal">Experience & <span>Education</span></h2>
-    <div class="timeline">
-
-      <div class="timeline-item reveal">
-        <h3>MIS Executive</h3>
-        <span>Vedantu Innovations Private Limited, Bengaluru, Karnataka | Full-time · On-site | Oct 2026 - Present</span>
-        <ul>
-          <li>Perform data analysis, reporting, and visualization using SQL, Python, Microsoft Excel, Power BI, and Tableau.</li>
-          <li>Develop dashboards, track KPIs, and generate actionable insights to support business decision-making.</li>
-          <li>Prepare and maintain recurring MIS reports for performance monitoring.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item reveal">
-        <h3>Associate - Data Analyst</h3>
-        <span>Khan Global Studies Pvt Ltd, Noida | Apr 2025 - Mar 2026; May 2026 - Sep 2026</span>
-        <ul>
-          <li>Analyzed business datasets using SQL, Python, and Advanced Excel to identify trends and monitor KPIs.</li>
-          <li>Developed automated MIS reports and interactive dashboards for recurring business reporting.</li>
-          <li>Performed data cleaning, validation, and KPI monitoring to improve data accuracy.</li>
-          <li>Automated reporting workflows using Power Query and advanced Excel formulas.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item reveal">
-        <h3>B.A. Political Science</h3>
-        <span>IGNOU, New Delhi (Distance Learning) | Expected 2027</span>
-      </div>
-      <div class="timeline-item reveal">
-        <h3>Class 12 (Senior Secondary) – Science (PCM)</h3>
-        <span>Jharkhand Academic Council, Ranchi | 2024</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="section">
-    <h2 class="section-title reveal">My <span>Projects</span></h2>
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <h3>Flipkart Sales Analytics</h3>
-        <p class="tech">SQL</p>
-        <p>Analyzed sales and revenue data to identify trends, product performance, and key business metrics.</p>
-        <a href="https://github.com/rakeshkm0413/Flipkart_Sales_Analytics-SQL-" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-
-      <div class="project-card reveal">
-        <h3>Rapido Ride Booking Dashboard</h3>
-        <p class="tech">Power BI</p>
-        <p>Built a KPI and booking analytics dashboard to monitor ride performance and business trends.</p>
-        <a href="https://github.com/rakeshkm0413/Rapido-Ride-Booking-Analytics-Power-BI" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-
-      <div class="project-card reveal">
-        <h3>Customer Churn Analysis</h3>
-        <p class="tech">Python</p>
-        <p>Data cleaning, EDA, visualization, and churn insight analysis on customer behavior.</p>
-        <a href="https://github.com/rakeshkm0413/Customer-Churn-Analysis-TCA-Python-Analysis" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-
-      <div class="project-card reveal">
-        <h3>HSBC Banking Risk Analytics</h3>
-        <p class="tech">SQL</p>
-        <p>Analyzed banking risk and customer data to support risk reporting.</p>
-        <a href="https://github.com/rakeshkm0413/HSBC-Banking-Risk-Analytics-SQL-Project" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-
-      <div class="project-card reveal">
-        <h3>British Airways Dashboard</h3>
-        <p class="tech">Tableau</p>
-        <p>Passenger satisfaction dashboard analyzing customer experience trends.</p>
-        <a href="https://github.com/rakeshkm0413/British-Airways-Customer-Satisfaction-Analytics-Tableau" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-
-      <div class="project-card reveal">
-        <h3>Diwali Sales Analysis</h3>
-        <p class="tech">Python</p>
-        <p>Analyzed product and customer performance to identify sales patterns.</p>
-        <a href="https://github.com/rakeshkm0413/Diwali-Sales-Data-Analytics-Python" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CONTACT + FORM -->
-  <section id="contact" class="section">
-    <h2 class="section-title reveal">Get In <span>Touch</span></h2>
-
-    <div class="contact-grid reveal">
-      <a href="mailto:rakeshkumarmistri010413@gmail.com" class="contact-card">📧 Email</a>
-      <a href="tel:+919341042627" class="contact-card">📱 +91 93410 42627</a>
-      <a href="https://www.linkedin.com/in/rakeshkm0413/" target="_blank" rel="noopener" class="contact-card">💼 LinkedIn</a>
-      <a href="https://github.com/rakeshkm0413" target="_blank" rel="noopener" class="contact-card">💻 GitHub</a>
-    </div>
-
-    <div class="contact-form-wrap reveal">
-      <h3 class="form-title">Send Me a Message</h3>
-      <form id="contact-form" action="https://formspree.io/f/xjykyrlz" method="POST">
-        <div class="form-group">
-          <label for="name">NAME</label>
-          <input type="text" id="name" name="name" placeholder="Your name" required />
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-content reveal active">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>MIS Executive @ Vedantu · Data Analytics &amp; BI</span>
         </div>
-        <div class="form-group">
-          <label for="email">EMAIL</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required />
-        </div>
-        <div class="form-group">
-          <label for="message">MESSAGE</label>
-          <textarea id="message" name="message" rows="5" placeholder="Tell me about the project or role..." required></textarea>
-        </div>
-        <button type="submit" class="btn primary send-btn">SEND MESSAGE ↗</button>
-        <p id="form-status" class="form-status"></p>
-      </form>
-    </div>
+        <p class="tagline">Hello, I'm</p>
+        <h1>Rakesh Kumar <span>Mistri</span></h1>
+        <h2 class="typing" aria-live="polite">Data Analyst | MIS Reporting | BI Dashboards</h2>
+        <p class="hero-desc">
+          Turning messy operational &amp; business data into executive-ready KPIs, automated MIS pipelines, and interactive dashboards using <strong>SQL, Python, Power BI &amp; Tableau</strong>.
+        </p>
 
-    <p class="location">📍 Bengaluru, Karnataka, India</p>
-  </section>
+        <div class="hero-btns">
+          <a href="#projects" class="btn primary">Explore Case Studies</a>
+          <a href="#playground" class="btn secondary">Try Live SQL Lab</a>
+          <button type="button" id="open-resume-modal" class="btn ghost">Preview Resume</button>
+          <a href="./assets/Rakesh_Kumar_Mistri_Resume.pdf"
+             download="Rakesh_Kumar_Mistri_Resume.pdf"
+             class="btn ghost-subtle">
+            ↓ Download PDF
+          </a>
+        </div>
+
+        <div class="hero-kpi-strip" aria-label="Portfolio highlights">
+          <div class="hero-kpi">
+            <strong class="counter" data-target="121" data-suffix="K+">121K+</strong>
+            <span>Dataset Rows Analyzed</span>
+          </div>
+          <div class="hero-kpi">
+            <strong class="counter" data-target="6" data-suffix="">6</strong>
+            <span>End-to-End Case Studies</span>
+          </div>
+          <div class="hero-kpi">
+            <strong class="counter" data-target="10" data-suffix="+">10+</strong>
+            <span>Industry Certifications</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-photo reveal active">
+        <div class="photo-card">
+          <div class="photo-3d" id="photo-tilt">
+            <img src="assets/rakesh.jpg" alt="Portrait of Rakesh Kumar Mistri" />
+          </div>
+          <div class="floating-badge badge-top">
+            <span>⚡</span> SQL · Python · DAX
+          </div>
+          <div class="floating-badge badge-bottom">
+            <span>📊</span> Power BI · Tableau
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="section-header reveal">
+        <span class="section-kicker">WHO I AM</span>
+        <h2 class="section-title">About <span>Me</span></h2>
+      </div>
+
+      <div class="about-layout reveal">
+        <div class="about-text">
+          <p>
+            I'm a <strong>Data Analyst with 1+ year of hands-on experience</strong> in data analysis, MIS reporting,
+            KPI tracking, and reporting automation. I specialize in turning raw, multi-source business data into clean schemas and decision-ready insights using <strong>SQL, Python, Power BI, Tableau, Advanced Excel, and Power Query</strong>.
+          </p>
+          <p>
+            Currently working as an <strong>MIS Executive at Vedantu Innovations Private Limited, Bengaluru</strong>, I build automated MIS reports, monitor performance KPIs, and design interactive dashboards for leadership decision-making. Previously, I served as an <strong>Associate Data Analyst at Khan Global Studies Pvt Ltd</strong> and I am pursuing a <strong>B.Sc. in Data Science from IIT Madras (Online)</strong>.
+          </p>
+
+          <div class="workflow-strip" aria-label="Analytics workflow">
+            <div class="workflow-step"><span>01</span> Ingest &amp; Clean<small>Python · Power Query</small></div>
+            <div class="workflow-arrow" aria-hidden="true">→</div>
+            <div class="workflow-step"><span>02</span> Model &amp; Query<small>SQL · Star Schema</small></div>
+            <div class="workflow-arrow" aria-hidden="true">→</div>
+            <div class="workflow-step"><span>03</span> Visualize &amp; Automate<small>Power BI · Tableau · MIS</small></div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <h3 class="counter" data-target="1" data-suffix="+">1+</h3>
+            <p>Years Experience</p>
+          </div>
+          <div class="stat-card">
+            <h3 class="counter" data-target="10" data-suffix="+">10+</h3>
+            <p>Certifications</p>
+          </div>
+          <div class="stat-card">
+            <h3 class="counter" data-target="6" data-suffix="">6</h3>
+            <p>Live Projects</p>
+          </div>
+          <div class="stat-card">
+            <h3 class="counter" data-target="5" data-suffix="">5</h3>
+            <p>Industry Domains</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SQL & DATA PLAYGROUND -->
+    <section id="playground" class="section">
+      <div class="section-header reveal">
+        <span class="section-kicker">INTERACTIVE SANDBOX</span>
+        <h2 class="section-title">Live Analytics <span>Playground</span></h2>
+        <p class="section-subtitle">
+          Inspect real SQL queries, DAX measures, and Python EDA snippets from my repositories — click <strong>Run Query</strong> to simulate output &amp; interactive charts.
+        </p>
+      </div>
+
+      <div class="playground-shell reveal">
+        <div class="playground-tabs" role="tablist" aria-label="Select analytics query">
+          <button type="button" class="pg-tab active" role="tab" aria-selected="true" data-query="flipkart">
+            <span class="pg-badge sql">SQL</span> Flipkart Revenue
+          </button>
+          <button type="button" class="pg-tab" role="tab" aria-selected="false" data-query="hsbc">
+            <span class="pg-badge sql">SQL</span> HSBC Loan Risk
+          </button>
+          <button type="button" class="pg-tab" role="tab" aria-selected="false" data-query="rapido">
+            <span class="pg-badge bi">DAX</span> Rapido Success KPI
+          </button>
+          <button type="button" class="pg-tab" role="tab" aria-selected="false" data-query="churn">
+            <span class="pg-badge py">Python</span> Telco Churn EDA
+          </button>
+        </div>
+
+        <div class="playground-grid">
+          <div class="code-pane">
+            <div class="pane-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="pane-filename" id="pg-filename">03_business_queries.sql</span>
+              <div class="pane-actions">
+                <button type="button" id="pg-copy-btn" class="mini-btn" title="Copy code">Copy</button>
+                <button type="button" id="pg-run-btn" class="mini-btn run">▶ Run Query</button>
+              </div>
+            </div>
+            <pre class="code-block"><code id="pg-code"></code></pre>
+            <div class="pane-footer">
+              <span id="pg-repo-note">Source: Flipkart_Sales_Analytics-SQL-</span>
+              <span id="pg-exec-meta" class="exec-meta">Ready to execute</span>
+            </div>
+          </div>
+
+          <div class="result-pane">
+            <div class="pane-topbar">
+              <span class="pane-filename" id="pg-result-title">Interactive Output &amp; Chart</span>
+              <div class="view-switch" role="group" aria-label="Output view mode">
+                <button type="button" class="view-btn active" data-view="chart">Chart</button>
+                <button type="button" class="view-btn" data-view="table">Table</button>
+              </div>
+            </div>
+            <div class="result-body">
+              <div class="chart-wrap" id="pg-chart-wrap">
+                <canvas id="pg-chart"></canvas>
+              </div>
+              <div class="table-wrap hidden" id="pg-table-wrap"></div>
+              <div class="insight-callout" id="pg-insight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="section-header reveal">
+        <span class="section-kicker">TECHNICAL TOOLKIT</span>
+        <h2 class="section-title">My <span>Skills</span></h2>
+        <p class="section-subtitle">Filter by capability area to explore the tools I use across analytics, BI, and data engineering.</p>
+      </div>
+
+      <div class="filter-bar reveal" id="skill-filters" role="group" aria-label="Filter skills by category">
+        <button type="button" class="filter-pill active" data-skill-cat="all">All Capabilities</button>
+        <button type="button" class="filter-pill" data-skill-cat="analytics">Analytics &amp; BI</button>
+        <button type="button" class="filter-pill" data-skill-cat="data">SQL &amp; Data Stack</button>
+        <button type="button" class="filter-pill" data-skill-cat="automation">Python &amp; Automation</button>
+        <button type="button" class="filter-pill" data-skill-cat="platforms">Cloud, CRM &amp; AI</button>
+      </div>
+
+      <div class="skills-grid" id="skills-grid">
+        <div class="skill-card reveal" data-cat="analytics">
+          <h3>📊 Data Analysis</h3>
+          <p>SQL, Python, Pandas, NumPy, Advanced Excel, Data Cleaning, Data Validation</p>
+          <div class="skill-meter"><span style="width:94%"></span></div>
+          <small class="skill-meta">Core · Daily Production Use</small>
+        </div>
+        <div class="skill-card reveal" data-cat="analytics">
+          <h3>📈 Business Intelligence</h3>
+          <p>Power BI, Tableau, Looker Studio, DAX Measures, Dashboard Development, KPI Reporting</p>
+          <div class="skill-meter"><span style="width:92%"></span></div>
+          <small class="skill-meta">Executive Dashboards &amp; Storytelling</small>
+        </div>
+        <div class="skill-card reveal" data-cat="automation">
+          <h3>⚙️ Reporting &amp; Automation</h3>
+          <p>MIS Reporting, Power Query, Google Apps Script, Excel VBA (Basic)</p>
+          <div class="skill-meter"><span style="width:90%"></span></div>
+          <small class="skill-meta">Automated Recurring Workflows</small>
+        </div>
+        <div class="skill-card reveal" data-cat="data">
+          <h3>🗄️ Databases &amp; Modeling</h3>
+          <p>MySQL, PostgreSQL, SQL Server, Oracle, SQLite, Star Schema Design</p>
+          <div class="skill-meter"><span style="width:88%"></span></div>
+          <small class="skill-meta">CTEs, Window Functions, Query Tuning</small>
+        </div>
+        <div class="skill-card reveal" data-cat="automation">
+          <h3>🐍 Python Libraries</h3>
+          <p>Matplotlib, Seaborn, Scikit-learn, OpenPyXL, SciPy, Scrapy</p>
+          <div class="skill-meter"><span style="width:85%"></span></div>
+          <small class="skill-meta">EDA, Statistical Testing &amp; Scraping</small>
+        </div>
+        <div class="skill-card reveal" data-cat="data">
+          <h3>☁️ Cloud &amp; Data Platforms</h3>
+          <p>Google BigQuery, Snowflake, AWS (Basics), Databricks</p>
+          <div class="skill-meter"><span style="width:76%"></span></div>
+          <small class="skill-meta">Modern Cloud Data Warehousing</small>
+        </div>
+        <div class="skill-card reveal" data-cat="platforms">
+          <h3>🛠 CRM &amp; Dev Tools</h3>
+          <p>Salesforce, Zoho CRM, Zoho Analytics, Git, GitHub, Jupyter</p>
+          <div class="skill-meter"><span style="width:84%"></span></div>
+          <small class="skill-meta">Version Control &amp; CRM Analytics</small>
+        </div>
+        <div class="skill-card reveal" data-cat="platforms">
+          <h3>🤖 AI Productivity Stack</h3>
+          <p>ChatGPT, Claude, Gemini, DeepSeek, Grok, Meta AI</p>
+          <div class="skill-meter"><span style="width:90%"></span></div>
+          <small class="skill-meta">Query Acceleration &amp; Workflow AI</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="section-header reveal">
+        <span class="section-kicker">CAREER &amp; ACADEMICS</span>
+        <h2 class="section-title">Experience &amp; <span>Education</span></h2>
+      </div>
+
+      <div class="filter-bar reveal" id="exp-filters" role="group" aria-label="Filter timeline">
+        <button type="button" class="filter-pill active" data-exp="all">All</button>
+        <button type="button" class="filter-pill" data-exp="work">Work Experience</button>
+        <button type="button" class="filter-pill" data-exp="edu">Education</button>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline-item reveal" data-exp-type="work">
+          <div class="timeline-head">
+            <h3>MIS Executive</h3>
+            <span class="role-badge current">Current</span>
+          </div>
+          <span class="timeline-meta">Vedantu Innovations Private Limited, Bengaluru, Karnataka | Full-time · On-site | Oct 2026 - Present</span>
+          <ul>
+            <li>Perform data analysis, reporting, and visualization using SQL, Python, Microsoft Excel, Power BI, and Tableau.</li>
+            <li>Develop executive dashboards, track KPIs, and generate actionable insights to support business decision-making.</li>
+            <li>Prepare and maintain automated recurring MIS reports for cross-functional performance monitoring.</li>
+          </ul>
+          <div class="tag-row">
+            <span>SQL</span><span>Python</span><span>Power BI</span><span>Tableau</span><span>MIS Reporting</span>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" data-exp-type="work">
+          <div class="timeline-head">
+            <h3>Associate - Data Analyst</h3>
+            <span class="role-badge">Full-time</span>
+          </div>
+          <span class="timeline-meta">Khan Global Studies Pvt Ltd, Noida | Apr 2025 - Mar 2026; May 2026 - Sep 2026</span>
+          <ul>
+            <li>Analyzed business datasets using SQL, Python, and Advanced Excel to identify trends and monitor KPIs.</li>
+            <li>Developed automated MIS reports and interactive dashboards for recurring business reporting.</li>
+            <li>Performed data cleaning, validation, and KPI monitoring to improve reporting accuracy.</li>
+            <li>Automated manual reporting workflows using Power Query and advanced Excel formulas.</li>
+          </ul>
+          <div class="tag-row">
+            <span>SQL</span><span>Python</span><span>Power Query</span><span>Advanced Excel</span><span>KPI Monitoring</span>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" data-exp-type="edu">
+          <div class="timeline-head">
+            <h3>B.Sc. in Data Science &amp; Applications</h3>
+            <span class="role-badge edu">Pursuing</span>
+          </div>
+          <span class="timeline-meta">IIT Madras (Online Degree Program)</span>
+        </div>
+
+        <div class="timeline-item reveal" data-exp-type="edu">
+          <div class="timeline-head">
+            <h3>B.A. Political Science</h3>
+            <span class="role-badge edu">Expected 2027</span>
+          </div>
+          <span class="timeline-meta">IGNOU, New Delhi (Distance Learning)</span>
+        </div>
+
+        <div class="timeline-item reveal" data-exp-type="edu">
+          <div class="timeline-head">
+            <h3>Class 12 (Senior Secondary) – Science (PCM)</h3>
+            <span class="role-badge edu">2024</span>
+          </div>
+          <span class="timeline-meta">Jharkhand Academic Council, Ranchi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="section-header reveal">
+        <span class="section-kicker">CASE STUDIES</span>
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+        <p class="section-subtitle">
+          Filter by tool or open any project's interactive case study to inspect schemas, SQL/DAX/Python logic, and insight charts.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal" id="project-filters" role="group" aria-label="Filter projects by technology">
+        <button type="button" class="filter-pill active" data-filter="all">All (6)</button>
+        <button type="button" class="filter-pill" data-filter="sql">SQL (2)</button>
+        <button type="button" class="filter-pill" data-filter="powerbi">Power BI (1)</button>
+        <button type="button" class="filter-pill" data-filter="python">Python (2)</button>
+        <button type="button" class="filter-pill" data-filter="tableau">Tableau (1)</button>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+
+        <article class="project-card reveal" data-tech="sql" data-project-id="flipkart">
+          <div class="card-top">
+            <span class="tech sql">SQL · MySQL</span>
+            <span class="domain-tag">E-Commerce</span>
+          </div>
+          <h3>Flipkart Sales Analytics</h3>
+          <p class="card-summary">Multi-script SQL analytical warehouse (<code>flipkart360</code>) evaluating gross vs. net revenue, profit margins, QoQ growth, and payment mix.</p>
+          <div class="card-metrics">
+            <span><strong>3</strong> SQL Modules</span>
+            <span><strong>QoQ &amp; AOV</strong> KPIs</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="case-btn" data-open-project="flipkart">Inspect Case Study</button>
+            <a href="https://github.com/rakeshkm0413/Flipkart_Sales_Analytics-SQL-" target="_blank" rel="noopener noreferrer">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tech="powerbi" data-project-id="rapido">
+          <div class="card-top">
+            <span class="tech bi">Power BI · DAX</span>
+            <span class="domain-tag">Logistics</span>
+          </div>
+          <h3>Rapido Ride Booking Dashboard</h3>
+          <p class="card-summary">End-to-end ride-hailing performance dashboard across 103,024 bookings tracking success rates, cancellation drivers, TAT, and driver ratings.</p>
+          <div class="card-metrics">
+            <span><strong>103,024</strong> Bookings</span>
+            <span><strong>DAX</strong> Measures</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="case-btn" data-open-project="rapido">Inspect Case Study</button>
+            <a href="https://github.com/rakeshkm0413/Rapido-Ride-Booking-Analytics-Power-BI" target="_blank" rel="noopener noreferrer">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tech="python" data-project-id="churn">
+          <div class="card-top">
+            <span class="tech py">Python · EDA</span>
+            <span class="domain-tag">Telecom</span>
+          </div>
+          <h3>Customer Churn Analysis (TCA)</h3>
+          <p class="card-summary">Exploratory data analysis across 7,043 telecom customers and 21 attributes uncovering contract, tenure, and payment attrition drivers.</p>
+          <div class="card-metrics">
+            <span><strong>7,043</strong> Records</span>
+            <span><strong>21</strong> Features</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="case-btn" data-open-project="churn">Inspect Case Study</button>
+            <a href="https://github.com/rakeshkm0413/Customer-Churn-Analysis-TCA-Python-Analysis" target="_blank" rel="noopener noreferrer">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tech="sql" data-project-id="hsbc">
+          <div class="card-top">
+            <span class="tech sql">SQL · MySQL</span>
+            <span class="domain-tag">Banking Risk</span>
+          </div>
+          <h3>HSBC Banking Risk Analytics</h3>
+          <p class="card-summary">Credit risk &amp; loan exposure analysis evaluating default rates, KYC compliance, credit score bands, and high-risk regional portfolios.</p>
+          <div class="card-metrics">
+            <span><strong>200</strong> Profiles</span>
+            <span><strong>16</strong> Risk Fields</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="case-btn" data-open-project="hsbc">Inspect Case Study</button>
+            <a href="https://github.com/rakeshkm0413/HSBC-Banking-Risk-Analytics-SQL-Project" target="_blank" rel="noopener noreferrer">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tech="tableau" data-project-id="ba">
+          <div class="card-top">
+            <span class="tech tableau">Tableau</span>
+            <span class="domain-tag">Aviation</span>
+          </div>
+          <h3>British Airways Satisfaction Dashboard</h3>
+          <p class="card-summary">Interactive Tableau workbook analyzing passenger reviews across seat comfort, staff service, catering, traveler segments, and global routes.</p>
+          <div class="card-metrics">
+            <span><strong>10+</strong> KPI Dimensions</span>
+            <span><strong>Geo</strong> Mapping</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="case-btn" data-open-project="ba">Inspect Case Study</button>
+            <a href="https://github.com/rakeshkm0413/British-Airways-Customer-Satisfaction-Analytics-Tableau" target="_blank" rel="noopener noreferrer">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tech="python" data-project-id="diwali">
+          <div class="card-top">
+            <span class="tech py">Python · Pandas</span>
+            <span class="domain-tag">Retail</span>
+          </div>
+          <h3>Diwali Sales Data Analytics</h3>
+          <p class="card-summary">Festive retail EDA over 11,251 transactions identifying top-spending demographics, high-performing states, and product category mix.</p>
+          <div class="card-metrics">
+            <span><strong>11,251</strong> Records</span>
+            <span><strong>Seaborn</strong> Visuals</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="case-btn" data-open-project="diwali">Inspect Case Study</button>
+            <a href="https://github.com/rakeshkm0413/Diwali-Sales-Data-Analytics-Python" target="_blank" rel="noopener noreferrer">GitHub →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACT + FORM -->
+    <section id="contact" class="section">
+      <div class="section-header reveal">
+        <span class="section-kicker">LET'S CONNECT</span>
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+      </div>
+
+      <div class="contact-grid reveal">
+        <div class="contact-card-wrap">
+          <a href="mailto:rakeshkumarmistri010413@gmail.com" class="contact-card">📧 Email</a>
+          <button type="button" class="copy-chip" data-copy="rakeshkumarmistri010413@gmail.com" title="Copy email address">Copy email</button>
+        </div>
+        <div class="contact-card-wrap">
+          <a href="tel:+919341042627" class="contact-card">📱 +91 93410 42627</a>
+          <button type="button" class="copy-chip" data-copy="+919341042627" title="Copy phone number">Copy number</button>
+        </div>
+        <div class="contact-card-wrap">
+          <a href="https://www.linkedin.com/in/rakeshkm0413/" target="_blank" rel="noopener noreferrer" class="contact-card">💼 LinkedIn</a>
+        </div>
+        <div class="contact-card-wrap">
+          <a href="https://github.com/rakeshkm0413" target="_blank" rel="noopener noreferrer" class="contact-card">💻 GitHub</a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal">
+        <h3 class="form-title">Send Me a Message</h3>
+        <form id="contact-form" action="https://formspree.io/f/xjykyrlz" method="POST">
+          <div class="form-group">
+            <label for="name">NAME</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">EMAIL</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">MESSAGE</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about the project or role..." required></textarea>
+          </div>
+          <button type="submit" class="btn primary send-btn">SEND MESSAGE ↗</button>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <p class="location">📍 Bengaluru, Karnataka, India</p>
+    </section>
+  </main>
 
   <footer>
-    <p>© 2026 Rakesh Kumar Mistri. All Rights Reserved.</p>
+    <p>© 2026 Rakesh Kumar Mistri. Built with Three.js &amp; Chart.js · Hosted on Netlify &amp; GitHub Pages.</p>
   </footer>
 
+  <!-- Back to Top (bottom-left to avoid overlapping Netlify badge) -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Case Study Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag" id="modal-tag">SQL · E-Commerce</span>
+          <h3 id="modal-title">Project Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close case study">✕</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Case study sections">
+        <button type="button" class="modal-tab active" data-mtab="overview">Overview &amp; Problem</button>
+        <button type="button" class="modal-tab" data-mtab="schema">Dataset &amp; Schema</button>
+        <button type="button" class="modal-tab" data-mtab="code">Code / Query</button>
+        <button type="button" class="modal-tab" data-mtab="visual">Insight Chart</button>
+      </div>
+
+      <div class="modal-body" id="modal-body"></div>
+
+      <div class="modal-footer">
+        <a id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer" class="btn primary">Open Repository on GitHub ↗</a>
+        <button type="button" class="btn ghost" id="modal-close-footer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <div id="resume-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+    <div class="modal-panel resume-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">PDF RESUME</span>
+          <h3 id="resume-modal-title">Rakesh Kumar Mistri — Resume</h3>
+        </div>
+        <button type="button" class="modal-close" id="resume-close" aria-label="Close resume preview">✕</button>
+      </div>
+      <div class="resume-frame-wrap" id="resume-frame-wrap"></div>
+      <div class="modal-footer">
+        <a href="./assets/Rakesh_Kumar_Mistri_Resume.pdf" download="Rakesh_Kumar_Mistri_Resume.pdf" class="btn primary">Download PDF ↗</a>
+        <button type="button" class="btn ghost" id="resume-close-footer">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
