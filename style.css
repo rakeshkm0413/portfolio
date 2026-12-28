@@ -1278,6 +1278,17 @@ pre,
   font-weight: 700;
 }
 
+.send-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-status a {
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
 .form-status {
   text-align: center;
   margin-top: 14px;

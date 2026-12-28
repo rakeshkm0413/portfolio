@@ -505,7 +505,14 @@
 
       <div class="contact-form-wrap reveal">
         <h3 class="form-title">Send Me a Message</h3>
-        <form id="contact-form" action="https://formspree.io/f/xjykyrlz" method="POST">
+        <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="https://formsubmit.co/rakeshkumarmistri010413@gmail.com">
+          <input type="hidden" name="form-name" value="contact" />
+          <input type="hidden" name="_subject" value="New Portfolio Message — Rakesh Kumar Mistri" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <p class="hidden" aria-hidden="true">
+            <label>Don’t fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
           <div class="form-group">
             <label for="name">NAME</label>
             <input type="text" id="name" name="name" placeholder="Your name" required />
@@ -518,7 +525,7 @@
             <label for="message">MESSAGE</label>
             <textarea id="message" name="message" rows="5" placeholder="Tell me about the project or role..." required></textarea>
           </div>
-          <button type="submit" class="btn primary send-btn">SEND MESSAGE ↗</button>
+          <button type="submit" id="send-btn" class="btn primary send-btn">SEND MESSAGE ↗</button>
           <p id="form-status" class="form-status" aria-live="polite"></p>
         </form>
       </div>

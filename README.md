@@ -24,7 +24,7 @@ An interactive, recruiter-focused **Data Analyst & Business Intelligence Portfol
 | **Filterable Case-Study Matrix** | Filter 6 end-to-end projects by tool (`SQL`, `Power BI`, `Python`, `Tableau`) and inspect multi-tab modals (**Overview & Problem**, **Dataset & Schema**, **Code / Query**, **Insight Chart**). |
 | **Interactive Skills & Timeline** | Filter technical skills by capability area (`Analytics & BI`, `SQL & Data Stack`, `Python & Automation`, `Cloud, CRM & AI`) and toggle the career/education timeline. |
 | **3D Visuals & Theme Engine** | Mouse-reactive Three.js particle field, 3D tilt portrait card, animated KPI counters, scroll progress bar, and persistent Dark/Light themes. |
-| **Recruiter Utilities** | Built-in **PDF Resume Preview Modal** + one-click download, **Copy Email / Phone** chips with toast notifications, and a working **Formspree** contact form. |
+| **Recruiter Utilities** | Built-in **PDF Resume Preview Modal** + one-click download, **Copy Email / Phone** chips with toast notifications, and a **FormSubmit + Netlify Forms** contact form. |
 
 ---
 

@@ -921,29 +921,86 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
 
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
+const sendBtn = document.getElementById('send-btn');
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  statusEl.textContent = 'Sending...';
+
+  const botField = form.querySelector('input[name="bot-field"]');
+  if (botField && botField.value.trim() !== '') {
+    return;
+  }
+
+  const nameVal = form.name.value.trim();
+  const emailVal = form.email.value.trim();
+  const messageVal = form.message.value.trim();
+
+  if (!nameVal || !emailVal || !messageVal) {
+    statusEl.textContent = 'Please fill in your name, email, and message.';
+    statusEl.className = 'form-status error';
+    return;
+  }
+
+  if (sendBtn) {
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'SENDING...';
+  }
+  statusEl.textContent = 'Sending message...';
   statusEl.className = 'form-status';
 
-  try {
-    const response = await fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' }
-    });
+  const netlifyPayload = new URLSearchParams(new FormData(form)).toString();
+  const isNetlifyHost = window.location.hostname.endsWith('netlify.app');
+  const netlifyBackup = isNetlifyHost
+    ? fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: netlifyPayload
+      }).catch(() => null)
+    : Promise.resolve(null);
 
-    if (response.ok) {
-      statusEl.textContent = '✅ Message sent successfully! I will reply soon.';
+  try {
+    const [emailRes] = await Promise.all([
+      fetch('https://formsubmit.co/ajax/rakeshkumarmistri010413@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: nameVal,
+          email: emailVal,
+          message: messageVal,
+          _replyto: emailVal,
+          _subject: `New Portfolio Message from ${nameVal}`,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      }),
+      netlifyBackup
+    ]);
+
+    const result = await emailRes.json().catch(() => ({}));
+    const delivered = emailRes.ok && (result.success === true || result.success === 'true');
+
+    if (delivered) {
+      statusEl.textContent = '✅ Message sent! Thank you — I will reply soon.';
       statusEl.className = 'form-status success';
       form.reset();
-      showToast('Message delivered!');
+      showToast('Message sent to Rakesh!');
+    } else if (typeof result.message === 'string' && /activat/i.test(result.message)) {
+      statusEl.textContent = '⚠️ First-time form activation email was sent to rakeshkumarmistri010413@gmail.com. Open Gmail and click "Activate Form" once to enable email delivery.';
+      statusEl.className = 'form-status error';
     } else {
-      throw new Error('Form submission failed');
+      throw new Error(result.message || 'Email delivery failed');
     }
   } catch (err) {
-    statusEl.textContent = '❌ Oops! Something went wrong. Please email me directly.';
+    const mailtoHref = `mailto:rakeshkumarmistri010413@gmail.com?subject=${encodeURIComponent(`Portfolio Inquiry from ${nameVal}`)}&body=${encodeURIComponent(`Name: ${nameVal}\nEmail: ${emailVal}\n\n${messageVal}`)}`;
+    statusEl.innerHTML = `❌ Could not deliver automatically. Please <a href="${mailtoHref}">send via your email app</a> directly.`;
     statusEl.className = 'form-status error';
+  } finally {
+    if (sendBtn) {
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'SEND MESSAGE ↗';
+    }
   }
 });
